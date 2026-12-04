@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starward Drift — Chart the Veil</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="view" width="1280" height="800"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="hud-left">
+      <div class="meter-label">FUEL <span id="fuel-num" class="meter-num">100</span></div>
+      <div class="meter"><div id="fuel-bar" class="meter-fill fuel"></div></div>
+      <div class="meter-label">HULL <span id="hull-num" class="meter-num">100</span></div>
+      <div class="meter"><div id="hull-bar" class="meter-fill hull"></div></div>
+      <div id="target-line">TARGET: <span id="target-name">—</span> <span id="target-dist"></span></div>
+    </div>
+
+    <div id="hud-center">
+      <div id="clock">T-08:00</div>
+      <div id="objective">Catalogue the sector: 0 / 13 sites surveyed</div>
+    </div>
+
+    <div id="hud-right">
+      <div id="data-label">XENODATA</div>
+      <div id="data-num">0</div>
+      <div id="sector-name">MERIDIAN SECTOR</div>
+    </div>
+
+    <canvas id="minimap" width="184" height="184"></canvas>
+
+    <div id="log-panel">
+      <div id="log-title">CAPTAIN'S LOG</div>
+      <div id="log-entries"></div>
+    </div>
+
+    <div id="hint">W / ↑ thrust &nbsp;·&nbsp; A D steer &nbsp;·&nbsp; S brake &nbsp;·&nbsp; hold E to scan or mine &nbsp;·&nbsp; Q next site</div>
+    <div id="toast" class="hidden"></div>
+  </div>
+
+  <div id="title-screen">
+    <div class="title-card">
+      <div class="title-kicker">MERIDIAN SURVEY · SOL 214</div>
+      <h1>STARWARD DRIFT</h1>
+      <div class="title-sub">Chart the Veil</div>
+      <p class="title-blurb">One ship, one tank of fuel, and an uncharted sector of sixteen sites.
+        Burn hard and strand yourself, or fly smart: skim the gas giants, mine the belts,
+        and bring home a log full of wonders before the Veil closes.</p>
+      <div class="title-controls">
+        <span><b>W A S D / Arrows</b> fly</span>
+        <span><b>Hold E</b> scan &amp; mine</span>
+        <span><b>Q</b> next unsurveyed site</span>
+        <span><b>Click a planet</b> set target</span>
+      </div>
+      <button id="launch-btn" type="button">LAUNCH SURVEY</button>
+      <div class="title-foot">An original game · keyboard &amp; mouse · sound on</div>
+    </div>
+  </div>
+
+  <div id="end-screen" class="hidden">
+    <div class="title-card">
+      <div class="title-kicker">SURVEY COMPLETE</div>
+      <h1 id="end-grade">PATHFINDER</h1>
+      <p id="end-summary" class="title-blurb"></p>
+      <div id="end-stats"></div>
+      <button id="again-btn" type="button">FLY AGAIN (R)</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
